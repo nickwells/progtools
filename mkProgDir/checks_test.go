@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestCheckTypeMap(t *testing.T) {
@@ -155,7 +155,7 @@ end
 			ok          bool
 		)
 
-		panicked, panicVal := testhelper.PanicSafe(func() {
+		pi := testhelper.PanicSafe(func() {
 			ccFuncMaker, ok = checkTypeMap[tc.suffix]
 			if !ok {
 				t.Log(tc.IDStr())
@@ -166,9 +166,9 @@ end
 
 			ccFunc = ccFuncMaker(tc.paramText)
 		})
-		testhelper.CheckExpPanicError(t, panicked, panicVal, tc)
+		testhelper.CheckExpPanic(t, pi, tc)
 
-		if !panicked {
+		if !pi.Panicked {
 			fio, err := testhelper.NewStdioFromString("")
 			if err != nil {
 				t.Log(tc.IDStr())
